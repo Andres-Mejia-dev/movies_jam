@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:movies_jam/config/constants/environment.dart';
 
+// Pantalla principal de la app
 class HomeScreen extends StatelessWidget {
   // Esta el nombre de la ruta para poder navegar a esta pantalla
   static const routeName = 'home-screen';
@@ -8,6 +10,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Placeholder());
+    // Usamos el Environment para obtener la key de la api
+    return Scaffold(body: Center(child: Text(Environment.theMovieDbKey)));
   }
 }

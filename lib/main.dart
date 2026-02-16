@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
-import 'package:movies_jam/router/app_router.dart';
-import 'package:movies_jam/theme/app_theme.dart';
+import 'package:movies_jam/config/router/app_router.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void main() {
+import 'package:movies_jam/config/theme/app_theme.dart';
+
+Future<void> main() async {
+  await dotenv.load(
+    fileName: ".env",
+  ); // Carga las variables de entorno desde el archivo .env
   runApp(const MainApp());
 }
 
