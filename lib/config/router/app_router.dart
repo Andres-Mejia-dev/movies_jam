@@ -7,7 +7,7 @@ final appRouter = GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      name: HomeScreen.routeName,
+      name: HomeScreen.name,
       builder: (context, state) => const HomeScreen(),
     ),
   ],
