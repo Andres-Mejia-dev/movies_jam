@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movies_jam/domain/entities/movie.dart';
 import 'package:movies_jam/presentation/providers/providers.dart';
 import 'package:movies_jam/presentation/providers/movies/movie_info_provider.dart';
+import 'package:movies_jam/presentation/providers/storage/favorite_movies_provider.dart';
+import 'package:movies_jam/presentation/providers/storage/is_favorite_movie_provider.dart';
 
 // ----------- Pantalla de una Pelicula en particular ---------- /
 class MovieScreen extends ConsumerStatefulWidget {
@@ -178,19 +180,48 @@ class _ActorsByMovie extends ConsumerWidget {
 }
 
 // *----------- Appbar personalizado ---------- */
-class _CustomSliverAppBar extends StatelessWidget {
+class _CustomSliverAppBar extends ConsumerWidget {
   final Movie movie;
   const _CustomSliverAppBar({required this.movie});
 
   // Este Widget se encarga de mostrar el appbar personalizado de las peliculas
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, ref) {
     final size = MediaQuery.of(context).size;
+    final isFavoriteFuture = ref.watch(isFavoriteMovieProvider(movie.id));
     // ------ Appbar ---------- */
     return SliverAppBar(
       backgroundColor: Colors.black,
       expandedHeight: size.height * 0.7,
       foregroundColor: Colors.white,
+
+      // ----------- Boton de corazones favoritos ---------- /
+      actions: [
+        IconButton(
+          onPressed: () async {
+            ref
+                .read(favoriteMoviesProvider.notifier)
+                .toggleFavoriteMovie(movie);
+            ref.invalidate(
+              isFavoriteMovieProvider(movie.id),
+            ); // Invalidar el estado del provider para que se vuelva a cargar el estado de favorito de la pelicula
+          },
+          icon: isFavoriteFuture.when(
+            data: (isFavorite) => isFavorite
+                ? const Icon(Icons.favorite, color: Colors.red)
+                : const Icon(
+                    Icons.favorite_border_rounded,
+                    color: Colors.white,
+                  ),
+            loading: () => const CircularProgressIndicator(strokeWidth: 2),
+            error: (_, _) => throw Exception(
+              'Error al cargar el estado de favorito de la pelicula',
+            ),
+          ),
+        ),
+      ],
+
+      // ----------- Poster de la pelicula ---------- /
       flexibleSpace: FlexibleSpaceBar(
         titlePadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         //title: Text(
@@ -212,32 +243,61 @@ class _CustomSliverAppBar extends StatelessWidget {
                 },
               ),
             ),
-            // ------ Gradientes ---------- */
-            const SizedBox.expand(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0.7, 1.0],
-                    colors: [Colors.transparent, Colors.black87],
-                  ),
-                ),
-              ),
+
+            /* ----------------------- Sombra al final del poster ----------------------- */
+            const _CustomGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0.8, 1.0],
+              colors: [Colors.transparent, Colors.black38],
             ),
-            // ------ Gradiente de la izquierda ---------- */
-            const SizedBox.expand(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    stops: [0.0, 0.3],
-                    colors: [Colors.black87, Colors.transparent],
-                  ),
-                ),
-              ),
+
+            /* ----------------------- Sombra del boton de retorno ---------------------- */
+            const _CustomGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              stops: [0.0, 0.2],
+              colors: [Colors.black87, Colors.transparent],
+            ),
+
+            /* ---------------------- Sombra del boton de favoritos --------------------- */
+            const _CustomGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              stops: [0.0, 0.4],
+              colors: [Colors.black87, Colors.transparent],
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+// *----------- Sombra personalizada para Refactorizar en las tres sombras del poster ---------- */
+class _CustomGradient extends StatelessWidget {
+  final AlignmentGeometry begin;
+  final AlignmentGeometry end;
+  final List<double> stops;
+  final List<Color> colors;
+  const _CustomGradient({
+    this.begin = Alignment.topCenter,
+    this.end = Alignment.bottomCenter,
+    required this.stops,
+    required this.colors,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.expand(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: begin,
+            end: end,
+            stops: stops,
+            colors: colors,
+          ),
         ),
       ),
     );

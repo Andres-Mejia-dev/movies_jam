@@ -16,7 +16,7 @@ class SearchMovieDelegate extends SearchDelegate<Movie?> {
   // Stream que se encarga de emitir las películas buscadas
   StreamController<List<Movie>> debouncedMovies = StreamController.broadcast();
 
-  ///
+  // Stream que se encarga de emitir el estado de carga de las películas
   StreamController<bool> isLoadingStream = StreamController.broadcast();
   Timer? _debounceTimer;
 

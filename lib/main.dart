@@ -5,6 +5,8 @@ import 'package:movies_jam/config/router/app_router.dart';
 import 'package:movies_jam/config/theme/app_theme.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
   await dotenv.load(
     fileName: ".env",
   ); // Carga las variables de entorno desde el archivo .env

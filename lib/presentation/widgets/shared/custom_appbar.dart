@@ -20,9 +20,7 @@ class CustomAppBar extends ConsumerWidget {
     return SafeArea(
       bottom: false,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 5,
-        ), // ?? se debe buscar donde esta la diferencia en el padding
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         child: SizedBox(
           width: double.infinity, // Ocupa todo el ancho disponible
           child: Row(
@@ -60,7 +58,9 @@ class CustomAppBar extends ConsumerWidget {
                   ).then((movie) {
                     if (movie == null) return;
                     if (context.mounted) {
-                      context.push('/movie/${movie.id}');
+                      context.push(
+                        '/home/0/movie/${movie.id}',
+                      ); //? Navega a la pantalla de detalles de la película seleccionada
                     }
                   });
                 },
