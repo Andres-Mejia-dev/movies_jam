@@ -4,9 +4,6 @@
 **Repositorio:** https://github.com/Andres-Mejia-dev/movies_jam
 **Versión del documento:** 1.0
 **Fecha:** Septiembre 2026
-**Equipo:** [Nombre del equipo — completar]
-
-> Nota de alcance: este plan se elaboró a partir de la información pública del repositorio (README, estructura de carpetas de un proyecto Flutter estándar: `android`, `ios`, `web`, `windows`, `linux`, `macos`, `lib`, `.env.template`). Donde el detalle interno de pantallas/servicios no es visible públicamente, se documentan los módulos funcionales típicos de una app de catálogo de películas basada en TheMovieDB (listado, búsqueda, detalle, favoritos, configuración de API key) y se marcan como **[verificar con el equipo]** para que se ajusten a la implementación real antes de ejecutar las pruebas.
 
 ---
 
